@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Algoritmos - Larissa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f1a;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --code-bg: #010409;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.1) 0%, transparent 35%),
+                radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.1) 0%, transparent 35%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header { text-align: center; margin-bottom: 60px; }
+        header h1 { 
+            font-size: 3rem; font-weight: 800; margin: 0; 
+            background: linear-gradient(135deg, #a5b4fc, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            padding: 45px;
+            margin-bottom: 50px;
+        }
+
+        .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; }
+
+        .badge {
+            display: inline-block; padding: 6px 16px; border-radius: 100px;
+            background: rgba(99, 102, 241, 0.1); color: #818cf8;
+            font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h2 { font-size: 2rem; margin: 0 0 20px 0; font-weight: 700; color: var(--text-main); }
+        h3 { font-size: 1.1rem; color: var(--primary); margin-top: 30px; }
+
+        .explanation-text {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* --- GRÁFICOS --- */
+        .chart-container {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            height: 120px;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--accent-green), #059669);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+        }
+
+        .bar::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.6rem;
+            color: var(--text-dim);
+        }
+
+        .pie-chart {
+            width: 100px; height: 100px; border-radius: 50%;
+            background: conic-gradient(var(--primary) 0% 60%, var(--card-border) 60% 100%);
+            margin: 10px auto;
+        }
+
+        /* --- CODE WINDOW --- */
+        .code-window {
+            background: var(--code-bg); border-radius: 20px; overflow: hidden;
+            border: 1px solid #30363d;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .code-header { background: #161b22; padding: 12px 18px; display: flex; gap: 8px; }
+        .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .code-content { padding: 25px; overflow-x: auto; }
+        pre { margin: 0; font-family: 'Fira Code', monospace; font-size: 0.85rem; line-height: 1.6; color: #d1d5db; }
+        .keyword { color: #ff7b72; }
+        .func { color: #d2a8ff; }
+        .comment { color: #8b949e; font-style: italic; }
+
+        .line-by-line {
+            margin-top: 20px;
+            background: rgba(99, 102, 241, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .line-by-line ul { padding-left: 18px; margin: 0; }
+        .line-by-line li { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 8px; }
+
+        .conclusion-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 12px;
+            border: 1px solid var(--accent-green);
+        }
+
+        @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Algoritmos & Auditoria de Dados</h1>
+        <p>Análise de Campanhas de Marketing | Larissa - 2026</p>
+    </header>
+
+    <div class="card">
+        <div class="grid">
+            <div class="info">
+                <span class="badge">Tendência Central</span>
+                <h2>Moda da Variável "Canal"</h2>
+                
+                <p class="explanation-text">
+                    Este algoritmo utiliza o conceito de <strong>Mapa de Frequência</strong>. Ele ignora a ordem dos dados e foca exclusivamente na contagem absoluta de cada categoria para definir a estratégia dominante da empresa.
+                </p>
+
+                <div class="chart-container">
+                    <div class="pie-chart"></div>
+                    <p style="text-align: center; font-size: 0.75rem; color: var(--text-dim); margin-top: 10px;">Moda Detectada: Online (6/10 ocorrências)</p>
+                </div>
+
+                <div class="conclusion-box">
+                    <strong style="color: var(--accent-green);">Conclusão Baseada nos Dados:</strong>
+                    <p style="font-size: 0.85rem; margin: 5px 0 0 0;">
+                        O dicionário de frequências resultou em <code>{'Online': 6, 'Offline': 4}</code>. O algoritmo identificou o canal <strong>Online</strong> como a moda, sugerindo que 60% do esforço de marketing está concentrado no digital.
+                    </p>
+                </div>
+            </div>
+
+            <div class="visual">
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="dot" style="background: #ff5f56;"></div>
+                        <div class="dot" style="background: #ffbd2e;"></div>
+                        <div class="dot" style="background: #27c93f;"></div>
+                    </div>
+                    <div class="code-content">
+<pre>
+<span class="keyword">def</span> <span class="func">retornar_moda</span>(dataframe, coluna):
+    contagem = {}
+    
+    <span class="comment"># Fase 1: Mapeamento de Ocorrências</span>
+    <span class="keyword">for</span> linha <span class="keyword">in</span> dataframe:
+        valor = linha[coluna]
+        contagem[valor] = contagem.get(valor, 0) + 1
+    
+    <span class="comment"># Fase 2: Seleção do Valor Máximo</span>
+    moda_final = <span class="keyword">None</span>
+    max_frequencia = 0
+    <span class="keyword">for</span> item, freq <span class="keyword">in</span> contagem.items():
+        <span class="keyword">if</span> freq > max_frequencia:
+            max_frequencia = freq
+            moda_final = item
+            
+    <span class="keyword">return</span> moda_final
+</pre>
+                    </div>
+                </div>
+                <div class="line-by-line">
+                    <h3>Explicação Técnica:</h3>
+                    <ul>
+                        <li><strong>Dicionário:</strong> Criamos <code>contagem</code> para evitar o uso de contadores manuais múltiplos.</li>
+                        <li><strong>Busca de Chave:</strong> O laço <code>for linha in dataframe</code> entra em cada mês (dicionário dentro da lista).</li>
+                        <li><strong>Contagem Segura:</strong> <code>contagem.get(valor, 0)</code> garante que, se o valor for novo, ele comece em 0 antes de somar 1.</li>
+                        <li><strong>Máxima Linear:</strong> O segundo loop varre o dicionário para encontrar a chave com o maior valor associado.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="grid">
+            <div class="info">
+                <span class="badge">Data Cleaning</span>
+                <h2>Contar Nulos (Audit Matrix)</h2>
+                
+                <p class="explanation-text">
+                    Esta função realiza uma <strong>Varredura Matricial</strong>. Diferente de uma busca simples, ela valida cada interseção entre linha e coluna para garantir que o dataset esteja pronto para cálculos financeiros.
+                </p>
+
+                <div class="chart-container">
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 100%;" data-label="ID"></div>
+                        <div class="bar" style="height: 100%;" data-label="Mês"></div>
+                        <div class="bar" style="height: 100%;" data-label="Gasto"></div>
+                        <div class="bar" style="height: 100%;" data-label="Venda"></div>
+                        <div class="bar" style="height: 100%;" data-label="Canal"></div>
+                    </div>
+                    <p style="text-align: center; font-size: 0.75rem; color: var(--accent-green); margin-top: 25px;">Status da Auditoria: 50/50 Células Íntegras</p>
+                </div>
+
+                <div class="conclusion-box" style="border-color: var(--accent-blue); background: rgba(59, 130, 246, 0.1);">
+                    <strong style="color: var(--accent-blue);">Conclusão Baseada nos Dados:</strong>
+                    <p style="font-size: 0.85rem; margin: 5px 0 0 0;">
+                        Ao testar as 10 linhas e 5 colunas da base, o algoritmo não encontrou valores <code>None</code> ou strings vazias. Resultado final: **0 nulos**. A base é confiável para cálculos de ROI.
+                    </p>
+                </div>
+            </div>
+
+            <div class="visual">
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="dot" style="background: #ff5f56;"></div>
+                        <div class="dot" style="background: #ffbd2e;"></div>
+                        <div class="dot" style="background: #27c93f;"></div>
+                    </div>
+                    <div class="code-content">
+<pre>
+<span class="keyword">def</span> <span class="func">contar_nulos</span>(dataframe):
+    total_vazios = 0
+    
+    <span class="comment"># Laço Aninhado: Navegação em Matriz</span>
+    <span class="keyword">for</span> registro <span class="keyword">in</span> dataframe:
+        <span class="comment"># Varre cada chave (coluna) da linha atual</span>
+        <span class="keyword">for</span> campo <span class="keyword">in</span> registro:
+            valor = registro[campo]
+            
+            <span class="comment"># Teste Lógico de Completude</span>
+            <span class="keyword">if</span> valor <span class="keyword">is None or</span> valor == <span class="string">""</span>:
+                total_vazios += 1
+                
+    <span class="keyword">return</span> total_vazios
+</pre>
+                    </div>
+                </div>
+                <div class="line-by-line">
+                    <h3>Explicação Técnica:</h3>
+                    <ul>
+                        <li><strong>Contador Global:</strong> Iniciamos <code>total_vazios</code> em 0 para acumular erros de preenchimento.</li>
+                        <li><strong>Double Loop:</strong> O primeiro loop acessa a "Linha" e o segundo acessa a "Célula" dentro dessa linha.</li>
+                        <li><strong>Teste de Nulidade:</strong> Verificamos tanto o objeto nulo do Python (<code>None</code>) quanto a string vazia gerada por erros de input.</li>
+                        <li><strong>Escopo:</strong> O algoritmo é $O(n \times m)$, onde $n$ é o número de meses e $m$ o número de colunas.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
